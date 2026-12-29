@@ -164,7 +164,7 @@ function Reminders() {
                         />
 
                         <input
-                            type="datetime-local"
+                            type="date"
                             name="reminderDate"
                             value={formData.reminderDate}
                             onChange={handleChange}
@@ -245,10 +245,16 @@ function Reminders() {
                                         <p className="flex items-center gap-2 text-sm text-amber-700 mt-2">
                                             <CalendarDays size={16} />
                                             {reminder.reminderDate
-                                                ? new Date(reminder.reminderDate).toLocaleString("en-IN", {
-                                                      dateStyle: "medium",
-                                                      timeStyle: "short"
-                                                  })
+                                                ? (() => {
+                                                    const [year, month, day] = reminder.reminderDate.split("-");
+                                                    return new Date(
+                                                        Number(year),
+                                                        Number(month) - 1,
+                                                        Number(day)
+                                                    ).toLocaleDateString("en-IN", {
+                                                        dateStyle: "medium"
+                                                    });
+                                                })()
                                                 : "-"}
                                         </p>
                                     </div>

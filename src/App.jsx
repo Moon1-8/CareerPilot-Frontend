@@ -11,6 +11,7 @@ import EditInterview from "./pages/EditInterview";
 import Resumes from "./pages/Resumes";
 import Reminders from "./pages/Reminders";
 import Settings from "./pages/Settings";
+import Register from "./pages/Register";
 
 // Protected Route
 function ProtectedRoute({ children }) {
@@ -83,6 +84,8 @@ function App() {
           path="/settings"
           element={<ProtectedRoute><Settings /></ProtectedRoute>}
         />
+
+        <Route path="/register" element={<Register />} />
 
       </Routes>
     </BrowserRouter>

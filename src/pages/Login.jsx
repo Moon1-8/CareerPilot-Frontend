@@ -155,7 +155,11 @@ function Login() {
 
           <p className="mt-8 text-center text-sm text-slate-500">
             Don't have an account?
-            <button type="button" className="ml-1 font-semibold text-amber-700 hover:text-amber-600">
+            <button
+              type="button"
+              onClick={() => navigate("/register")}
+              className="ml-1 font-semibold text-amber-700 hover:text-amber-600"
+            >
               Create account
             </button>
           </p>
